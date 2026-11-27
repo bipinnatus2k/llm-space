@@ -269,6 +269,18 @@ export interface DesktopRPCType {
         params: Record<string, never>;
         response: { maximized: boolean };
       };
+      isWindowMaximized: {
+        params: Record<string, never>;
+        response: { maximized: boolean };
+      };
+      minimizeWindow: {
+        params: Record<string, never>;
+        response: Record<string, never>;
+      };
+      closeWindow: {
+        params: Record<string, never>;
+        response: Record<string, never>;
+      };
       isFullScreen: {
         params: Record<string, never>;
         response: { fullScreen: boolean };

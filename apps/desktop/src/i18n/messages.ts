@@ -37,6 +37,10 @@ const APP_MESSAGES = {
         addTraceProject: "Add Trace Project",
         signInToShare:
           "Sign in to share your threads on the web via GitHub Gist.",
+        minimizeWindow: "Minimize",
+        maximizeWindow: "Maximize",
+        restoreWindow: "Restore",
+        closeWindow: "Close",
       },
     },
     confirm: {
@@ -736,6 +740,10 @@ const APP_MESSAGES = {
         addTraceProject: "添加 Trace 项目",
         signInToShare:
           "登录 GitHub 后即可通过 GitHub Gist 在网页上分享 Thread。",
+        minimizeWindow: "最小化",
+        maximizeWindow: "最大化",
+        restoreWindow: "还原",
+        closeWindow: "关闭",
       },
     },
     confirm: {

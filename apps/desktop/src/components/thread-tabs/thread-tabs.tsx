@@ -32,6 +32,11 @@ import { formatMessage } from "@/i18n/messages";
 import { electrobun } from "@/lib/electrobun";
 import type { RuntimeId } from "@/shared/runtime";
 
+import {
+  usesCustomWindowControls,
+  WINDOW_CONTROLS_WIDTH,
+} from "../window-controls-config";
+
 import type { PaneLifecycleHost } from "./pane-lifecycle-host";
 import { RuntimePaneHost } from "./runtime-pane-host";
 import { ShareThreadMenuItem } from "./share-thread-menu-item";
@@ -127,6 +132,13 @@ export function ThreadTabs({
 }: ThreadTabsProps) {
   const { resolvedTheme } = useTheme();
   const { t } = useI18n();
+  // WindowControls floats above the top-right corner of the app. Reserve its
+  // width inside the tab strip so tabs, the update badge, and "+" never sit
+  // underneath it.
+  const reserveWindowControls =
+    !fullScreen &&
+    typeof navigator !== "undefined" &&
+    usesCustomWindowControls(navigator.userAgent);
   const revealLabel = _isWindows
     ? t.fileTree.revealInExplorer
     : t.fileTree.revealInFinder;
@@ -315,6 +327,11 @@ export function ThreadTabs({
               "bg-tabs relative flex w-full",
               tabs.length === 0 && "hidden"
             )}
+            style={
+              reserveWindowControls
+                ? { paddingRight: WINDOW_CONTROLS_WIDTH }
+                : undefined
+            }
             onContextMenu={handleContextMenu}
             onMouseDownCapture={handleMouseDownCapture}
             onMouseUp={handleMouseUp}

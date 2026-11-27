@@ -74,6 +74,7 @@ import { switchWorkspaceRuntimeIfAllowed } from "@/components/thread-tabs/runtim
 import { UpdateIndicator } from "@/components/update-indicator";
 import { UpdateStatusProvider } from "@/components/update-status-provider";
 import { Welcome } from "@/components/welcome";
+import { WindowControls } from "@/components/window-controls";
 import {
   createElectrobunModelClient,
   DesktopHostProvider,
@@ -1156,6 +1157,7 @@ function PageWorkspace({
           </ResizablePanel>
         </ResizablePanelGroup>
       </main>
+      {!fullScreen && <WindowControls />}
       <FirecrawlLimitDialog />
       <GithubDeviceDialog />
       <GithubStarReminder />

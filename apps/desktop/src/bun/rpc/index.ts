@@ -194,6 +194,17 @@ export function createMainWindowRPC({
           }
           return { maximized: mainWindow.isMaximized() };
         },
+        isWindowMaximized: () => ({
+          maximized: getMainWindow().isMaximized(),
+        }),
+        minimizeWindow: () => {
+          void getMainWindow().minimize();
+          return {};
+        },
+        closeWindow: () => {
+          void getMainWindow().close();
+          return {};
+        },
         isFullScreen: () => {
           const mainWindow = getMainWindow();
           return { fullScreen: mainWindow.isFullScreen() };

@@ -1,6 +1,5 @@
 import {
   DEFAULT_WINDOW_FRAME,
-  getWindowFrame,
   getWindowFullScreen,
   getWindowMaximized,
   getWindowZoom,
@@ -14,6 +13,7 @@ import type { MainWindowRPC } from "../rpc";
 import { withAppearancePreferences } from "./main-view-url";
 import { registerMenuActions } from "./menu";
 import { attachWindowStates } from "./window-state";
+import { resolveWindowFrameForDpi } from "./windows-dpi";
 
 const DEV_SERVER_PORT = 5173;
 const DEV_SERVER_URL = `http://localhost:${DEV_SERVER_PORT}`;
@@ -52,7 +52,8 @@ export async function createMainWindow({
   const url = await getMainViewUrl(localStorageValues);
   const windowStateStore = await WindowStateStore.load();
   const windowState = windowStateStore.state;
-  const savedFrame = getWindowFrame(windowState) ?? DEFAULT_WINDOW_FRAME;
+  const savedFrame =
+    resolveWindowFrameForDpi(windowStateStore) ?? DEFAULT_WINDOW_FRAME;
   const savedZoom = getWindowZoom(windowState) ?? 1;
 
   const window = new BrowserWindow({

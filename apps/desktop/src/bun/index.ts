@@ -1,4 +1,10 @@
+import { enableWindowsDpiAwareness } from "./app/windows-dpi";
 import { hydrateShellEnv } from "./env/hydrate";
+
+// Must run before the first native window exists: Windows only gives a process
+// one chance to declare DPI awareness, and an unaware window is bitmap-stretched
+// by the OS on scaled displays (blurry UI).
+enableWindowsDpiAwareness();
 
 /**
  * Initialize process state before loading the desktop composition root.

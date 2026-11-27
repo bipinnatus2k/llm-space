@@ -16,6 +16,12 @@ export interface WindowState {
   isMaximized?: boolean;
   isFullScreen?: boolean;
   zoom?: number;
+  /**
+   * Windows only: whether `frame` is stored in physical pixels (DPI-aware
+   * process). Frames written by a DPI-unaware build are virtualized by the OS,
+   * so they need a one-time scale conversion when read by an aware build.
+   */
+  dpiAware?: boolean;
 }
 
 const WindowFrameSchema = z.object({
@@ -30,6 +36,7 @@ export const WindowStateSchema: z.ZodType<WindowState> = z.object({
   isMaximized: z.boolean().optional(),
   isFullScreen: z.boolean().optional(),
   zoom: z.number().finite().positive().optional(),
+  dpiAware: z.boolean().optional(),
 });
 
 export const DEFAULT_WINDOW_FRAME: WindowFrame = {
